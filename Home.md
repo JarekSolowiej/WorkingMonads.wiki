@@ -24,6 +24,9 @@ F: (B=>R) => (A=>R)
 
 Let f:B=>R and a:A, then k(a)(f):R, so F(f) = (a => k(a)(f))
 
+Lemma. If k(a) = unit(a), then F(f)=f, is F is an identity map.
+Proof. F(f)=(a=>unit(a)(f))=(a=>f(a))=f.
+
 
  
 
