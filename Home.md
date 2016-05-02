@@ -49,5 +49,16 @@ Note that there is only one way to create Cont[R,A] out of f. Namely
 
 ``b = a=>Cont[R,B](_=>k(a))`` 
 
-Case 1. callcc(abort => abort(-1))
+So we have
+
+``callcc(f: (A=>Cont[R,B])=>Cont[R,A]) = Cont(k=>f(a=>Cont(_=>k(a))(k))``
+
+####Case 1 (abort path). f(x) = x(-1)
+
+``callcc(x => x(-1)) = Cont(k=>f(a=>Cont(_=>k(a))(k)) = Cont(k=>Cont(_=>k(-1))(k))=Cont(k=>k(-1))=unit(-1)``
  
+####Case 2 (normal path). f(x) = aCont
+
+  ``callcc(x => aCont) = Cont(k=>aCont(k)) = aCont``
+
+Case 3. 
