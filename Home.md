@@ -64,6 +64,13 @@ Lemma 6. Given ``k:A=>B``, then ``contA.map(a=>k(a)) = contA.flatMap(a=>unit(k(a
 
 Proof.
 
+Lemma 7. Given ``k:A=>B``, then ``Cont[R,A](_=>a).map(k)=Cont[R,B](_=>a)``
+
+Proof.``Cont(_=>a)(f compose k) = a``
+
+Lemma 8. Given ``k:A=>Cont[R,B]``, then ``Cont[R,A](_=>a).flatMap(k)=Cont[R,B](_=>a)``
+
+Proof.``Cont(_=>a)(F(f)) = a``
 
 ###Call with current continuation 
 
