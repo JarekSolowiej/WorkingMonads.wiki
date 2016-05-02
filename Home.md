@@ -8,7 +8,7 @@ Continuation Monad Cont[R,A] is a wrapper around (A=>R)=>R, i.e. maps the space 
 There are two special cases of Cont monads. 
 Given a:A, the simplest continuation maps all functions to that point f=>a, 
 it can be used to short-circuit flatMap chains. We denote it by ``Cont(_=>a)``,
-so Cont(_=>a)(f)=a
+so ``Cont(_=>a)(f)=a``
  
 The other case, we map f:A=>R to f(a), we denote this monad as unit(a), so
 unit(a)(f)=f(a)
@@ -28,8 +28,8 @@ Let f:B=>R and a:A, then k(a)(f):R, so F(f) = (a => k(a)(f))
 Lemma 1. If k(a) = unit(a), then F(f)=f, in other words F is an identity map.
 Proof. F(f)=(a=>unit(a)(f))=(a=>f(a))=f.
 
-Lemma 2. Given g:A=>R and k(a)= Cont(_=>g(a)), then F(f)=g for any f.
-Proof. F(f)=(a=>Cont(_=>g(a))(f))=(a=>g(a))=g
+Lemma 2. Given g:A=>R and ``k(a)= Cont(_=>g(a))``, then F(f)=g for any f.
+Proof. ``F(f)=(a=>Cont(_=>g(a))(f))=(a=>g(a))=g``
  
 
  
