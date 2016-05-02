@@ -1,3 +1,5 @@
+
+***
 Welcome to the WorkingMonads wiki!
 
 
@@ -5,7 +7,7 @@ Continuation Monad Cont[R,A] is a wrapper around (A=>R)=>R, i.e. maps the space 
 
 There are two special cases of Cont monads. 
 Given a:A, the simplest continuation maps all functions to that point f=>a, 
-it can be used to short-circuit flatMap chains. We denote it by Cont(_=>a),
+it can be used to short-circuit flatMap chains. We denote it by ``Cont(_=>a)``,
 so Cont(_=>a)(f)=a
  
 The other case, we map f:A=>R to f(a), we denote this monad as unit(a), so
