@@ -53,12 +53,12 @@ So we have
 
 ``callcc(f: (A=>Cont[R,B])=>Cont[R,A]) = Cont(k=>f(a=>Cont(_=>k(a))(k))``
 
-####Case 1 (abort path). f(x) = x(-1)
+####Case 1 (abort path). ``f(x) = x(-1)``
 
-``callcc(x => x(-1)) = Cont(k=>f(a=>Cont(_=>k(a))(k)) = Cont(k=>Cont(_=>k(-1))(k))=Cont(k=>k(-1))=unit(-1)``
+``callcc(x => x(-1)) = Cont(k=>Cont(_=>k(-1))(k))=Cont(k=>k(-1))=unit(-1)``
  
-####Case 2 (normal path). f(x) = aCont
+####Case 2 (normal path). ``f(x) = aCont`` for some continuation ``aCont:Cont[R,A]``
 
   ``callcc(x => aCont) = Cont(k=>aCont(k)) = aCont``
 
-Case 3. 
+####Case 3. (mix path). ``f(x)= if(abort(x)) x(-1) else aCont`` 
