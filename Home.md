@@ -53,6 +53,10 @@ Lemma 4. ``unit(x).flatMap(a=>k(a))=k(x)``
 
 Proof. ``unit(x).flatMap(a=>k(a))(f) = unit(x)(a => k(a)(f)) = k(x)(f)``
 
+Lemma 5. Given ``g:A=>R``, then ``contA.flatMap(a=>Cont(_=>g(a))= Cont(_=> contA(g))``
+
+Proof. From Lemma 2 ``F(f) = g``, therefore ``contB(f) = contA(F(f))=contA(g)=Cont(_=> contA(g))``
+
 ###Call with current continuation 
 
 Consider a function with the following signature
