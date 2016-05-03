@@ -129,6 +129,17 @@ case 1. ``f(a)=c1``, then ``c0.flatMap(f)(k)=c0(a=>c1(k))``, means ``something; 
 
 case 2. ``f(a)=if(a<0) c1 else c2``, 
 then ``c0.flatMap(f)(k)=c0(a=>if(a<0) c1(k) else c2(k) )``, means ``something; c2(k)`` as the c0 continuation is
-evaluated at 0.
+evaluated at 0. Or for an arbitrary f 
 
+ ``c0.flatMap(f)(k) == something; f(0)(k)``
+
+Consider a chain
+
+``c0.flatMap(f0).flatMap(f1).flatMap(f2)(k) = c0(a0=>f0(a0)(a1=>f1(a1)(a2=>f2(a2)(k))))``
+
+It produces
+
+``c0 stuff;c1 stuff;c2 stuff;c3 stuff;k``
+
+given that ``c0,f1(0)=c1,f2(0)=c2,f3(0)=c3`` look  the same ``Cont(k => stuff; k(0))``
  
