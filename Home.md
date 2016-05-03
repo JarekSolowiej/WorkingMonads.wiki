@@ -97,3 +97,26 @@ So we have
   ``callcc(x => aCont) = Cont(k=>aCont(k)) = aCont``
 
 ####Case 3. (mix path). ``f(x)= if(abort(x)) x(-1) else aCont`` 
+
+####How it works
+Consider the following continuation
+
+``val c0 = Cont.cont[Int,Int](k=>{
+      println("something")
+      k(0)
+    })``
+
+c0 does something, then call k(0), so given ``k:Int=>Int``, ``c0(k)`` is equivalent to ``something; k(0)``
+Note that we have other choices, 1) ignore k
+
+``val c0 = Cont.cont[Int,Int](k=>{
+      println("something, done")
+      0
+    })``
+
+or 2) call k multiple times
+
+``val c0 = Cont.cont[Int,Int](k=>{
+      println("something")
+      k(0)+k(1)+k(2)
+    })``
