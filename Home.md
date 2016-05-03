@@ -102,7 +102,7 @@ So we have
 Consider the following continuation
 
 ``val c0 = Cont.cont[Int,Int](k=>{
-      println("something")
+      println("something");
       k(0)
     })``
 
@@ -110,13 +110,13 @@ c0 does something, then call k(0), so given ``k:Int=>Int``, ``c0(k)`` is equival
 Note that we have other choices, 1) ignore k
 
 ``val c0 = Cont.cont[Int,Int](k=>{
-      println("something, done")
+      println("something, done");
       0
     })``
 
 or 2) call k multiple times
 
 ``val c0 = Cont.cont[Int,Int](k=>{
-      println("something")
+      println("something");
       k(0)+k(1)+k(2)
     })``
