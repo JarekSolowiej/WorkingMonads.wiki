@@ -135,14 +135,14 @@ evaluated at 0. Or for an arbitrary f
 
 Consider a chain
 
-``c0.flatMap(a0=>f0(a0)).flatMap(a1=>f1(a1)).flatMap(a2=>f2(a2))(k) 
-= c0(a0=>f0(a0)(a1=>f1(a1)(a2=>f2(a2)(k))))``
+``c0.flatMap(a0=>c1).flatMap(a1=>c2).flatMap(a2=>c3)(k) 
+= c0(a0=>c1(a1=>c2(a2=>c3(k))))``
 
 It produces
 
 ``c0 stuff;c1 stuff;c2 stuff;c3 stuff;k``
 
-given that ``c0,f1(0)=c1,f2(0)=c2,f3(0)=c3`` look  the same ``Cont(k => stuff; k(0))``
+given that ``c0,c1,c2,c3`` have the form like this  ``Cont(k => stuff; k(a))``
  
 Consider a chain
 
