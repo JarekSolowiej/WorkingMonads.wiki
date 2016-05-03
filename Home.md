@@ -109,14 +109,14 @@ Consider the following continuation
 c0 does something, then calls k(0), so given ``k:Int=>Int``, ``c0(k)`` is equivalent to ``something; k(0)``
 Note that we have other choices,  ignore k
 
-``val c0 = Cont.cont[Int,Int](k=>{
+``val c00 = Cont.cont[Int,Int](k=>{
       println("something, done");
       0
     })``
 
 or  call k multiple times
 
-``val c0 = Cont.cont[Int,Int](k=>{
+``val c01 = Cont.cont[Int,Int](k=>{
       println("something");
       k(0)+k(1)+k(2)
     })``
@@ -124,3 +124,11 @@ or  call k multiple times
 How about ``c0.map(f)(k)=c0(k compose f)``, so map modifies the input function.
 
 How about ``c0.flatMap(f)(k)=c0(a => f(a)(k))``
+
+case 1. ``f(a)=c1``, then ``c0.flatMap(f)(k)=c0(a=>c1(k))``, means ``something; c1(k)``; 
+
+case 2. ``f(a)=if(a<0) c1 else c2``, 
+then ``c0.flatMap(f)(k)=c0(a=>if(a<0) c1(k) else c2(k) )``, means ``something; c2(k)`` as the c0 continuation is
+evaluated at 0.
+
+ 
