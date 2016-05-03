@@ -101,23 +101,23 @@ So we have
 ####How it works
 Consider the following continuation
 
-``val c0 = Cont.cont[Int,Int](k=>{
-      println("something");
+``val c0 = Cont(k=>{
+      stuff;
       k(0)
     })``
 
-c0 does something, then calls k(0), so given ``k:Int=>Int``, ``c0(k)`` is equivalent to ``something; k(0)``
-Note that we have other choices,  ignore k
+c0 does stuff, then calls k(0), so given ``k:Int=>Int``, ``c0(k)`` is equivalent to ``stuff; k(0)``
+Note that we have other choices,  we can ignore k
 
 ``val c00 = Cont.cont[Int,Int](k=>{
-      println("something, done");
+      done;
       0
     })``
 
 or  call k multiple times
 
 ``val c01 = Cont.cont[Int,Int](k=>{
-      println("something");
+      stuff;
       k(0)+k(1)+k(2)
     })``
 
@@ -125,17 +125,17 @@ How about ``c0.map(f)(k)=c0(k compose f)``, so map modifies the input function.
 
 How about ``c0.flatMap(f)(k)=c0(a => f(a)(k))``
 
-case 1. ``f(a)=c1``, then ``c0.flatMap(f)(k)=c0(a=>c1(k))``, means ``something; c1(k)``; 
+case 1. ``f(a)=c1``, then ``c0.flatMap(f)(k)=c0(a=>c1(k))``, means ``c0 stuff; c1(k)``; 
 
 case 2. ``f(a)=if(a<0) c1 else c2``, 
-then ``c0.flatMap(f)(k)=c0(a=>if(a<0) c1(k) else c2(k) )``, means ``something; c2(k)`` as the c0 continuation is
+then ``c0.flatMap(f)(k)=c0(a=>if(a<0) c1(k) else c2(k) )``, means ``c0 stuff; c2(k)`` as the c0 continuation is
 evaluated at 0. Or for an arbitrary f 
 
- ``c0.flatMap(f)(k) == something; f(0)(k)``
+ ``c0.flatMap(f)(k) == c0 stuff; f(0)(k)``
 
 Consider a chain
 
-``c0.flatMap(f0).flatMap(f1).flatMap(f2)(k) = c0(a0=>f0(a0)(a1=>f1(a1)(a2=>f2(a2)(k))))``
+``c0.flatMap(a0=>f0(a0)).flatMap(a1=>f1(a1)).flatMap(a2=>f2(a2))(k) = c0(a0=>f0(a0)(a1=>f1(a1)(a2=>f2(a2)(k))))``
 
 It produces
 
@@ -143,3 +143,10 @@ It produces
 
 given that ``c0,f1(0)=c1,f2(0)=c2,f3(0)=c3`` look  the same ``Cont(k => stuff; k(0))``
  
+Consider a chain
+
+``c0.flatMap(a0 => c1.flatMap(a1 => c2.map(a2=>a0+a1+a2))))``
+
+It produces
+
+``c0 stuff;c1 stuff;c2 stuff;c3 stuff;k``
