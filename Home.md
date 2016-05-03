@@ -106,17 +106,21 @@ Consider the following continuation
       k(0)
     })``
 
-c0 does something, then call k(0), so given ``k:Int=>Int``, ``c0(k)`` is equivalent to ``something; k(0)``
-Note that we have other choices, 1) ignore k
+c0 does something, then calls k(0), so given ``k:Int=>Int``, ``c0(k)`` is equivalent to ``something; k(0)``
+Note that we have other choices,  ignore k
 
 ``val c0 = Cont.cont[Int,Int](k=>{
       println("something, done");
       0
     })``
 
-or 2) call k multiple times
+or  call k multiple times
 
 ``val c0 = Cont.cont[Int,Int](k=>{
       println("something");
       k(0)+k(1)+k(2)
     })``
+
+How about ``c0.map(f)(k)=c0(k compose f)``, so map modifies the input function.
+
+How about ``c0.flatMap(f)(k)=c0(a => f(a)(k))``
