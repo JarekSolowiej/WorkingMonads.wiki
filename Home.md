@@ -56,19 +56,23 @@ Lemma 4. ``unit(x).flatMap(a=>k(a))=k(x)``
 
 Proof. ``unit(x).flatMap(a=>k(a))(f) = unit(x)(a => k(a)(f)) = k(x)(f)``
 
-Lemma 5. Given ``g:A=>R``, then ``contA.flatMap(a=>Cont(_=>g(a))= Cont(_=> contA(g))``
+Lemma 5. ``contA.flatMap(f).flatMap(g)= contA.flatMap(a=>f(a).flatMap(g))``
+
+Proof. Both sides expand to ``contA(a=>f(a)(b=>g(b)(k))``
+
+Lemma 6. Given ``g:A=>R``, then ``contA.flatMap(a=>Cont(_=>g(a))= Cont(_=> contA(g))``
 
 Proof. From Lemma 2 ``F(f) = g``, therefore ``contB(f) = contA(F(f))=contA(g)=Cont(_=> contA(g))``
 
-Lemma 6. Given ``k:A=>B``, then ``contA.map(a=>k(a)) = contA.flatMap(a=>unit(k(a))``
+Lemma 7. Given ``f:A=>B``, then ``contA.map(a=>f(a)) = contA.flatMap(a=>unit(f(a))``
 
-Proof.
+Proof. ``contA.flatMap(a=>unit(f(a))(k)=contA(a=>unit(f(a)(k))=contA(a=>k(f(a)))=contA.map(a=>f(a))(k)``
 
-Lemma 7. Given ``k:A=>B``, then ``Cont[R,A](_=>a).map(k)=Cont[R,B](_=>a)``
+Lemma 8. Given ``k:A=>B``, then ``Cont[R,A](_=>a).map(k)=Cont[R,B](_=>a)``
 
 Proof.``Cont(_=>a)(f compose k) = a``
 
-Lemma 8. Given ``k:A=>Cont[R,B]``, then ``Cont[R,A](_=>a).flatMap(k)=Cont[R,B](_=>a)``
+Lemma 9. Given ``k:A=>Cont[R,B]``, then ``Cont[R,A](_=>a).flatMap(k)=Cont[R,B](_=>a)``
 
 Proof.``Cont(_=>a)(F(f)) = a``
 
