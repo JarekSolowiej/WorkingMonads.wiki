@@ -40,21 +40,23 @@ So given ``contA: Cont[R,A]`` we can create ``Cont[R,B]`` as follows
 
 ``contB = contA.flatMap(k)``
 
-Lemma 1. If ``k(a) = unit(a)``, then ``F(f)=f``, in other words ``F`` is an identity map.
+###Properties 
 
-Proof. ``F(f)=(a=>unit(a)(f))=(a=>f(a))=f``
+Lemma 1. If ``f(a) = unit(a)``, then ``F(k)=k``, in other words ``F`` is an identity map.
 
-Lemma 2. Given ``g:A=>R`` and ``k(a)= Cont(_=>g(a))``, then ``F(f)=g`` for any f.
+Proof. ``F(k)=(a=>unit(a)(k))=(a=>k(a))=k``
 
-Proof. ``F(f)=(a=>Cont(_=>g(a))(f))=(a=>g(a))=g``
+Lemma 2. Given ``g:A=>R`` and ``f(a)= Cont(_=>g(a))``, then ``F(k)=g`` for any k.
+
+Proof. ``F(k)=(a=>Cont(_=>g(a))(k))=(a=>g(a))=g``
  
 Lemma 3. ``contA.flatMap(a=>unit(a))=contA``
 
 Proof. Follows from Lemma 1.
 
-Lemma 4. ``unit(x).flatMap(a=>k(a))=k(x)``
+Lemma 4. ``unit(x).flatMap(a=>f(a))=f(x)``
 
-Proof. ``unit(x).flatMap(a=>k(a))(f) = unit(x)(a => k(a)(f)) = k(x)(f)``
+Proof. ``unit(x).flatMap(a=>f(a))(k) = unit(x)(a => f(a)(k)) = f(x)(k)``
 
 Lemma 5. ``contA.flatMap(f).flatMap(g)= contA.flatMap(a=>f(a).flatMap(g))``
 
@@ -68,9 +70,9 @@ Lemma 7. Given ``f:A=>B``, then ``contA.map(a=>f(a)) = contA.flatMap(a=>unit(f(a
 
 Proof. ``contA.flatMap(a=>unit(f(a))(k)=contA(a=>unit(f(a)(k))=contA(a=>k(f(a)))=contA.map(a=>f(a))(k)``
 
-Lemma 8. Given ``k:A=>B``, then ``Cont[R,A](_=>a).map(k)=Cont[R,B](_=>a)``
+Lemma 8. Given ``f:A=>B``, then ``Cont[R,A](_=>a).map(f)k=Cont[R,B](_=>a)``
 
-Proof.``Cont(_=>a)(f compose k) = a``
+Proof.``Cont(_=>a)(f compose ) = a``
 
 Lemma 9. Given ``k:A=>Cont[R,B]``, then ``Cont[R,A](_=>a).flatMap(k)=Cont[R,B](_=>a)``
 
