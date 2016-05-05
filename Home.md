@@ -143,3 +143,18 @@ Consider a chain
 ``c0.flatMap(a0 => c1.flatMap(a1 => c2.flatMap(a2=>c3))))(k)``
 
 It produces ``c0 stuff;c1 stuff;c2 stuff;c3 stuff;k``
+
+
+***
+###Recursion
+
+###Tail Recursion
+
+###Trampoline
+The main idea here is to translate stack intense expression into a meta
+expression (using pre-defined building blocks) that can be evaluated using limited 
+stack space.
+
+An operation of function composition is stack intensive since each new composition
+inside a composition adds another stack frame. Therefore for no tail-recursive, the
+number of function compositions is limited by the size of a stack.    
