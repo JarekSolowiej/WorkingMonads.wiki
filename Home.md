@@ -174,4 +174,16 @@ An operation of function composition is stack intensive since each new compositi
 inside a composition adds another stack frame. Therefore for no tail-recursive, the
 number of function compositions is limited by the size of a stack.   
 
- 
+Three building blocks (case classes)
+
+Return(get: A) extends TR[A], Suspend(get: ()=>A) extends TR[A], FlatMap(sub:TR[A],k:A=>TR[B]) extends TR[B]
+
+where TR[A] is an abstract base class of any meta expression.
+
+Interpreter
+
+``run(t: TR[A]): A = t match {
+   case Return(a) => a
+   case Suspend(get) => get()
+   case FlatMap(sub,k) =>
+}``  
