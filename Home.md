@@ -148,6 +148,22 @@ It produces ``c0 stuff;c1 stuff;c2 stuff;c3 stuff;k``
 ***
 ###Recursion
 
+The simplest recursive function
+
+``def loop: Unit = loop``
+
+is equivalent after compiler optimization 
+to goto statment ``label loop: goto loop``
+It can run forever without stackoverflow.
+
+But this causes staockoverflow
+ 
+``def loop: Unit = loop1``
+``def loop1: Unit = loop``
+
+as we have here function calls.
+
+
 ###Tail Recursion
 
 ###Trampoline
