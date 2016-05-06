@@ -146,25 +146,24 @@ It produces ``c0 stuff;c1 stuff;c2 stuff;c3 stuff;k``
 
 
 ***
-###Recursion
+###Tail Recursion
 
 The simplest recursive function
 
 ``def loop: Unit = loop``
 
-is equivalent after compiler optimization 
-to goto statment ``label loop: goto loop``
+is equivalent (after compiler optimization) 
+to goto statement ``label loop: goto loop``
 It can run forever without stackoverflow.
 
 But this causes staockoverflow
  
 ``def loop: Unit = loop1``
+
 ``def loop1: Unit = loop``
 
-as we have here function calls.
-
-
-###Tail Recursion
+as simple tail-recursion optimization is not possible here; we have function calls
+creating new stack frames.
 
 ###Trampoline
 The main idea here is to translate stack intense expression into a meta
@@ -173,4 +172,6 @@ stack space.
 
 An operation of function composition is stack intensive since each new composition
 inside a composition adds another stack frame. Therefore for no tail-recursive, the
-number of function compositions is limited by the size of a stack.    
+number of function compositions is limited by the size of a stack.   
+
+ 
