@@ -1,3 +1,10 @@
+Given a state S and a function (A,S) => (B,S) reading/writing to S;
+we curry it A => S => (B,S) i.e.  A => (S => (B,S)) and denote S => (B,S) by State[S,A].  
+
+case class State[S,A](run: S => (A,S))
+
+ 
+
 
 ***
 Welcome to the WorkingMonads wiki!
