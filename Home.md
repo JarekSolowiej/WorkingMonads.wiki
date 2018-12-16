@@ -1,10 +1,27 @@
+Inpure function
+
+val s = Map[K,V]
+def f(a: A): B = {
+  s.get()
+
+
+  s += ()
+
+  b
+}
+
+
 Given a state S and a function (A,S) => (B,S) reading/writing to S;
 we curry it A => S => (B,S) i.e.  A => (S => (B,S)) and denote S => (B,S) by State[S,A].  
 
-case class State[S,A](run: S => (A,S))
+`case class State[S,A](run: S => (A,S))`
 
- 
+So our original function is transformend into `A => State[S,B]`
+what's the composition of `A => State[S,B]` and `B => State[S,C]`
 
+def compose[S,A,B,C](f: A => State[S,B], g: B => State[S,C]): A => State[S,C] = a => {
+
+}
 
 ***
 Welcome to the WorkingMonads wiki!
