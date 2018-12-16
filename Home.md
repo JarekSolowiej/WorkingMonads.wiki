@@ -1,13 +1,14 @@
 Inpure function
 
 val s = Map[K,V]
+
+def compute(a: A): B = Nothing
+
 def f(a: A): B = {
-  s.get()
-
-
-  s += ()
-
-  b
+  s.get(a) match {
+   case Some(b) => b
+   case _ => val b = compute(a); s += (a -> b); b
+  } 
 }
 
 
