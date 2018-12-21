@@ -1,9 +1,10 @@
-Inpure function
+Impure function
 
-val s = Map[K,V]
+val s = Map[A,B]
 
 def compute(a: A): B = Nothing
 
+// impure function; s is modified
 def f(a: A): B = {
   s.get(a) match {
    case Some(b) => b
@@ -11,9 +12,25 @@ def f(a: A): B = {
   } 
 }
 
+// pure version, cumbersome to use
+def f(a: A, s: Map[A,B]): (B,Map[A,B]) = {
+  s.get(a) match {
+   case Some(b) => (b,s)
+   case _ => val b = compute(a); s += (a -> b); (b,s)
+  } 
+}
+
+def f(a: A): State[S,B] = {
+  State((s:S) => s.get(a) match {
+            case Some(b) => (b,s)
+            case _ => val b = compute(a); s += (a -> b); (b,s)
+           }
+  ) 
+}
 
 Given a state S and a function (A,S) => (B,S) reading/writing to S;
-we curry it A => S => (B,S) i.e.  A => (S => (B,S)) and denote S => (B,S) by State[S,A].  
+we curry it A => S => (B,S) i.e.  A => (S => (B,S)) 
+and denote S => (B,S) by State[S,A].  
 
 `case class State[S,A](run: S => (A,S))`
 
@@ -23,6 +40,8 @@ what's the composition of `A => State[S,B]` and `B => State[S,C]`
 def compose[S,A,B,C](f: A => State[S,B], g: B => State[S,C]): A => State[S,C] = a => {
 
 }
+
+
 
 ***
 Welcome to the WorkingMonads wiki!
